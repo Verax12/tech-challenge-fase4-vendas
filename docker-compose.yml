@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  db_vendas:
+    image: postgres:13
+    container_name: pg_vendas_container
+    environment:
+      - POSTGRES_USER=admin
+      - POSTGRES_PASSWORD=secret
+      - POSTGRES_DB=vendas_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data_vendas:/var/lib/postgresql/data
+
+  api_vendas:
+    build: .
+    container_name: api_vendas_container
+    depends_on:
+      - db_vendas
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://admin:secret@db_vendas:5432/vendas_db
+
+volumes:
+  postgres_data_vendas:
