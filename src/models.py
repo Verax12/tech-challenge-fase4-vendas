@@ -6,7 +6,6 @@ import enum
 from src.database import Base
 
 
-# Enums para padronizar os status (evita digitar "vendido" errado)
 class StatusVeiculo(str, enum.Enum):
     DISPONIVEL = "disponivel"
     RESERVADO = "reservado"  # Enquanto aguarda pagamento
@@ -30,7 +29,6 @@ class Veiculo(Base):
     preco = Column(Float)  # Fundamental para a ordenação pedida no PDF
     status = Column(String, default=StatusVeiculo.DISPONIVEL.value)
 
-    # Relacionamento para saber quem comprou (se houver venda)
     venda = relationship("Venda", back_populates="veiculo", uselist=False)
 
 
@@ -44,5 +42,4 @@ class Venda(Base):
     valor_final = Column(Float)
     status_pagamento = Column(String, default=StatusPagamento.PENDENTE.value)
 
-    # Relacionamento reverso
     veiculo = relationship("Veiculo", back_populates="venda")
