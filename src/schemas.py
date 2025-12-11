@@ -4,8 +4,6 @@ from datetime import datetime
 from src.models import StatusPagamento, StatusVeiculo
 
 
-# --- Schemas de Veículo ---
-
 class VeiculoBase(BaseModel):
     marca: str
     modelo: str
@@ -21,7 +19,6 @@ class VeiculoBase(BaseModel):
 
 
 class VeiculoCreate(VeiculoBase):
-    # Usado quando o microsserviço principal envia um carro novo pra cá
     pass
 
 
